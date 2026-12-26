@@ -79,3 +79,49 @@
 .admin-store-shortcut span{display:block;margin-top:5px;font-size:11px;color:#8994a5;line-height:1.5}
 @media(max-width:900px){.mobile-menu-btn{display:inline-flex}.topbar{justify-content:flex-start}.breadcrumb{display:block;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.user-menu{margin-left:auto}.sidebar{width:min(82vw,300px);transform:translateX(-105%);padding:20px 16px;box-shadow:none}.sidebar.open{transform:translateX(0);box-shadow:15px 0 40px #101a2b55}.sidebar-backdrop.show{display:block;position:fixed;inset:0;background:#101a2b66;z-index:4}.main-area{margin-left:0;padding-bottom:76px}.mobile-bottom-nav{display:flex;position:fixed;z-index:6;left:0;right:0;bottom:0;padding:7px max(12px,env(safe-area-inset-left)) calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);justify-content:space-around;box-shadow:0 -5px 20px #243b5a0a}}
 @media(max-width:480px){.admin-store-shortcut{align-items:stretch;flex-direction:column}.admin-store-shortcut .btn{width:100%;min-height:42px}}
+
+#sessionView{min-height:100vh;display:grid;place-content:center;text-align:center;gap:18px;padding:24px}
+.upload-panel>div:first-child{grid-column:1/-1}
+.upload-panel #dailyUploadForm{grid-column:1/-1}
+@media(min-width:901px){.upload-panel:has(#dailyUploadForm:not(.hidden))>div:first-child,.upload-panel #dailyUploadForm{grid-column:auto}}
+
+.upload-row.day-row{display:grid;grid-template-columns:minmax(0,1fr) 84px 100px;align-items:center;gap:14px;padding:12px 2px}
+.day-row .file-info strong{font-size:14px}
+.day-row .file-info span{font-size:12px;color:#596980}
+.day-status{font:600 12px sans-serif;border-radius:20px;color:#116744;background:#e6f7ef;padding:6px 9px;text-align:center}
+.missed .day-status{color:#9a400d;background:#fff0df}
+.day-actions{display:flex;justify-content:flex-end;gap:4px}
+.day-actions button.btn{width:100%}
+.day-row .day-actions .row-action{min-width:34px;min-height:36px}
+@media(max-width:600px){
+  .upload-row.day-row{grid-template-columns:minmax(0,1fr) 68px 83px;gap:7px}
+  .day-row .file-info strong{font-size:13px}
+  .day-status{font-size:11px;padding:6px 2px}
+  .day-actions button.btn{padding:10px 8px}
+  #homeUploads,#allUploads{padding:4px 12px}
+}
+
+#sessionView { justify-items:center; gap:12px }
+#sessionView img { width:82px; height:82px }
+#sessionView h2 { font:800 26px Manrope,sans-serif; margin:0 }
+#sessionStatus { color:#596980; font-size:15px }
+.session-progress { width:160px; height:5px; background:#dbe5f6; border-radius:6px; overflow:hidden; margin-top:10px }
+.session-progress::before { content:""; display:block; width:60%; height:100%; background:var(--blue); border-radius:inherit }
+@media(prefers-reduced-motion:no-preference) {
+  .session-progress::before { animation:restore 1s ease-in-out infinite alternate }
+  @keyframes restore { to { transform:translateX(67%) } }
+}
+#sessionActions:not(.hidden) + .session-progress { display:none }
+.recent-reports { padding:20px; margin-bottom:20px }
+.recent-reports h2 { margin:6px 0; font:800 22px Manrope,sans-serif }
+#reportSummary { color:#596980; margin:0 0 14px }
+#recentReports { border-block:1px solid var(--line) }
+.recent-reports .text-btn { display:block; margin:14px auto 0 }
+.due .day-status { background:var(--blue2); color:#2651a2 }
+#recentReports .row-action { width:100%; font-size:13px }
+#modalFields .report-note { grid-column:1/-1; color:#596980; margin:0 0 18px }
+@media(max-width:600px) {
+  .recent-reports {padding:16px}
+  .upload-row.day-row {grid-template-columns:minmax(0,1fr) 74px 76px;gap:6px}
+  .day-row .day-actions .row-action {min-width:32px}
+}
