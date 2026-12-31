@@ -217,12 +217,10 @@ async function loadHome() {
     state.docs = docs;
     if (!isAdmin()) {
       const store = state.stores.find(s => idOf(s) === state.user.storeId);
-      const recent = { missed:0, limit:4 };
+      const recent = { missed:0, limit:8 };
       $('#recentReports').innerHTML = reportRows(docs, '', '', store, recent) ||
         '<div class="empty-state">No active report dates.</div>';
-      $('#reportSummary').textContent = recent.missed
-        ? `${recent.missed} missed ${recent.missed === 1 ? 'day' : 'days'} · Upload anytime`
-        : 'No missed days';
+      $('#reportSummary').textContent = `Last ${recent.limit} days · ${recent.missed} missed ${recent.missed === 1 ? 'day' : 'days'}`;
       $('#homeUploads').innerHTML = docs.filter(d => d.category !== 'DAILY_REPORT')
         .slice(0,10).map(fileRow).join('') || '<div class="empty-state">No other files yet.</div>';
     } else {
@@ -478,7 +476,9 @@ function reportRows(docs, date = '', search = '', store = state.stores.find(s =>
   const starts = [...byDay.keys()];
   if (store?.createdAt && Number.isFinite(Date.parse(store.createdAt))) starts.push(localDay(new Date(store.createdAt)));
   const today = localDay();
-  const first = starts.sort()[0] || today;
+  const first = recent
+    ? new Date(Date.parse(today) - (recent.limit - 1) * 86400000).toISOString().slice(0,10)
+    : starts.sort()[0] || today;
   const track = storeId && store?.active !== false && first;
   if (track && !isAdmin()) bucket(today);
   for (let t = Date.parse(today)-86400000; track && t >= Date.parse(first); t -= 86400000) {
@@ -492,7 +492,7 @@ function reportRows(docs, date = '', search = '', store = state.stores.find(s =>
     const {daily, other} = byDay.get(day);
     const weekday = new Date(day).toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'});
     const due = day === today && !isAdmin();
-    const status = daily.length ? 'Uploaded' : due ? 'Due today' : 'Missed';
+    const status = daily.length ? 'Uploaded' : due ? 'Due today' : recent ? 'Missing' : 'Missed';
     const label = reportDate(day);
     const row = doc => `<div class="upload-row day-row ${doc ? 'complete' : due ? 'due' : 'missed'}" data-day="${day}">
       <div class="file-info"><strong>${label}</strong><span>${due ? 'Today' : weekday}</span></div>
@@ -502,11 +502,11 @@ function reportRows(docs, date = '', search = '', store = state.stores.find(s =>
         ${recent ? '' : `<button class="row-action" aria-label="Download for ${label}" data-download="${esc(idOf(doc))}">↓</button>`}` :
         `<button type="button" class="btn btn-small btn-primary" data-gap="${day}" aria-label="Upload for ${label}">Upload</button>`}
       </div></div>`;
+    if (recent) return row(daily[0]);
     const matchDay = matches(storeName, storeName.replace(/\s+/g,'_'), day, label, fmt(day), weekday, 'Daily Shift Report');
     const report = daily.length
       ? daily.filter(d => matchDay || matches(d.originalName,d.title,status)).map(row).join('')
       : track && day >= first && (day < today || due) && (matchDay || matches(status, due ? '' : 'Missing')) ? row(null) : '';
-    if (recent) return report;
     return report + other.filter(d => matches(storeName,day,fmt(day),d.originalName,d.title)).map(fileRow).join('');
   }).join('');
 }

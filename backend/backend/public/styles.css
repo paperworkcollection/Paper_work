@@ -112,16 +112,15 @@
   @keyframes restore { to { transform:translateX(67%) } }
 }
 #sessionActions:not(.hidden) + .session-progress { display:none }
-.recent-reports { padding:20px; margin-bottom:20px }
-.recent-reports h2 { margin:6px 0; font:800 22px Manrope,sans-serif }
-#reportSummary { color:#596980; margin:0 0 14px }
-#recentReports { border-block:1px solid var(--line) }
-.recent-reports .text-btn { display:block; margin:14px auto 0 }
-.due .day-status { background:var(--blue2); color:#2651a2 }
-#recentReports .row-action { width:100%; font-size:13px }
 #modalFields .report-note { grid-column:1/-1; color:#596980; margin:0 0 18px }
-@media(max-width:600px) {
-  .recent-reports {padding:16px}
-  .upload-row.day-row {grid-template-columns:minmax(0,1fr) 74px 76px;gap:6px}
-  .day-row .day-actions .row-action {min-width:32px}
+#reportPanel{margin-top:22px;padding:20px}
+#reportPanel h2{margin:8px 0;font-size:22px}
+#reportSummary{margin:0 0 14px;color:#596980;font-size:14px}
+#recentReports{border-block:1px solid var(--line)}
+#recentReports .due .day-status{background:#edf3ff;color:#2154bc}
+#recentReports .row-action{width:100%}
+#reportPanel>.text-btn{display:block;margin:14px auto 0}
+@media(max-width:600px){
+  #reportPanel{padding:16px 10px}
+  #recentReports .day-row{grid-template-columns:minmax(0,1fr) 70px 70px;gap:5px}
 }
